@@ -1,0 +1,7 @@
+# NAS runtime pin: matches the previously deployed image (Python 3.12.14-slim)
+# so an existing docker import keeps building. The NAS image never installs
+# Pillow/numpy/torch: app/library (AI worker) is excluded from the NAS package.
+fastapi==0.162.0
+uvicorn==0.54.0
+pydantic==2.14.2
+starlette==1.7.0

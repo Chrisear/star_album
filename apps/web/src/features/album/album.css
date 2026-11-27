@@ -1,0 +1,191 @@
+body:has(.album-browser) { overflow-y: auto; }
+
+.display-switch {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  padding: 10px 16px 2px;
+}
+
+.display-switch button, .album-views button, .album-load, .album-preview button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: transparent;
+  color: #a4b6ca;
+  cursor: pointer;
+  font: inherit;
+}
+
+.display-switch button[aria-pressed="true"], .album-views button[aria-pressed="true"] {
+  color: #e8f9ff;
+  background: #173040;
+  border-color: #355369;
+}
+
+.album-browser {
+  width: min(1240px, calc(100% - 48px));
+  margin: 36px auto 64px;
+  color: #eef5ff;
+}
+
+.album-heading {
+  padding: 32px clamp(20px, 5vw, 48px);
+  border-radius: 18px;
+  border: 1px solid #243549;
+  background: radial-gradient(ellipse at 88% -30%, #234656, transparent 65%), #111c29;
+}
+
+.album-heading p {
+  color: #8adce4;
+  margin: 0 0 10px;
+  letter-spacing: .12em;
+}
+
+.album-heading h1 {
+  margin: 0 0 10px;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 650;
+}
+
+.album-heading span, .album-caption, .album-section-title span, .album-photo time {
+  color: #a4b6ca;
+}
+
+.album-demo {
+  display: block;
+  width: fit-content;
+  margin-top: 16px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #203746;
+  color: #bfe5eb;
+}
+
+.album-views {
+  display: flex;
+  gap: 6px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.album-caption {
+  margin: 8px 0 24px;
+}
+
+.album-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+  gap: 28px;
+}
+
+.album-groups {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.album-groups button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 8px;
+  text-align: left;
+  border: 1px solid #253449;
+  border-radius: 9px;
+  background: #111a27;
+  color: #edf3fa;
+  cursor: pointer;
+}
+
+.album-groups button[aria-pressed="true"] {
+  border-color: #61bbc8;
+  background: #172e3a;
+}
+
+.album-groups img {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.album-groups strong { display: block; overflow-wrap: anywhere; }
+.album-groups small { display: block; color: #a4b6ca; margin-top: 3px; }
+.album-section-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.album-section-title h2 { margin: 0; font-size: 22px; }
+
+.album-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 14px;
+}
+
+.album-photo {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 0 10px;
+  border: 1px solid #253449;
+  border-radius: 10px;
+  background: #111a27;
+  color: #edf3fa;
+  text-align: left;
+  cursor: pointer;
+}
+
+.album-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: #172435;
+}
+
+.album-photo span, .album-photo time {
+  margin-inline: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.album-photo span { margin-top: 4px; }
+.album-photo time { font-size: 11px; }
+.album-photo:hover, .album-groups button:hover { border-color: #86c8d4; }
+
+.album-load, .album-preview button {
+  margin-top: 14px;
+  border-color: #355369;
+  background: #173040;
+  color: #e8f9ff;
+}
+
+.album-empty { padding: 24px; background: #111c29; border-radius: 12px; }
+.album-preview {
+  max-width: min(1000px, calc(100vw - 30px));
+  max-height: calc(100dvh - 30px);
+  border: 1px solid #355369;
+  border-radius: 12px;
+  background: #111c29;
+  color: #eef5ff;
+  padding: 16px;
+}
+.album-preview::backdrop { background: #050a10d9; }
+.album-preview div { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.album-preview button { margin-top: 0; }
+.album-preview button:disabled { opacity: .65; cursor: default; }
+.album-preview img { display: block; max-width: 100%; max-height: 72dvh; margin-inline: auto; object-fit: contain; }
+.album-preview time { display: block; margin-top: 10px; color: #a4b6ca; }
+.album-preview > button { margin-top: 14px; }
+
+@media (max-width: 700px) {
+  .album-browser { width: calc(100% - 28px); margin-top: 20px; }
+  .album-layout { grid-template-columns: 1fr; gap: 18px; }
+  .album-groups { display: flex; overflow-x: auto; padding-bottom: 6px; }
+  .album-groups button { min-width: 150px; width: auto; flex-shrink: 0; }
+  .album-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}

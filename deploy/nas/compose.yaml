@@ -1,0 +1,56 @@
+# 与旧 honey NAS 包保持相同服务名/端口/相对数据目录。
+# 首次部署必须提供 config/library.json 和 data/library；升级不要覆盖它们。
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Containerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.12.14-slim}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple}
+    restart: unless-stopped
+    environment:
+      CORE_ENGINE_LIBRARY_CONFIG: /config/library.json
+      ALBUM_ARCHIVE_DIR: /data/archive
+      ALBUM_GROWTH_DB: /app/data/growth.sqlite3
+    volumes:
+      - ./config/library.json:/config/library.json:ro
+      - ./data:/data:ro
+      - ./state:/app/data
+    healthcheck:
+      test: ["CMD", "python", "/app/healthcheck.py"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+  web:
+    build:
+      context: ./web
+      dockerfile: Containerfile
+      args:
+        NGINX_IMAGE: ${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:alpine}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/api/v1/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    # Keep the default network name so nginx's startup-time `api` lookup always
+    # resolves, even on NAS Docker daemons that do not serve container DNS.
+    networks:
+      default:
+        aliases:
+          - web-album
+    deploy:
+      resources:
+        limits:
+          memory: 128M

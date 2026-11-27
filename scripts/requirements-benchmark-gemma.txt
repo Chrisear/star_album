@@ -1,0 +1,5 @@
+# Separate environment under data/ai-runtime/gemma/.venv; never install into NAS API.
+openvino-genai==2026.4.1.0
+huggingface-hub>=1,<2
+Pillow>=11,<13
+psutil>=6,<8

@@ -1,0 +1,494 @@
+{
+  "_comment": "Offline gazetteer for human-readable place labels. Coordinates were verified once against an online reverse-geocoder during development; the NAS never performs network lookups, so photo coordinates stay local. Add new entries as {province, city, district, lat, lng, radius_km} to cover more areas.",
+  "version": 1,
+  "entries": [
+    {
+      "province": "浙江省",
+      "city": "绍兴市",
+      "district": "越城区",
+      "lat": 30.0,
+      "lng": 120.58,
+      "radius_km": 32
+    },
+    {
+      "province": "浙江省",
+      "city": "宁波市",
+      "district": "余姚市",
+      "lat": 30.04,
+      "lng": 121.15,
+      "radius_km": 32
+    },
+    {
+      "province": "浙江省",
+      "city": "嘉兴市",
+      "district": "海宁市",
+      "lat": 30.36,
+      "lng": 120.79,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "淮安市",
+      "district": "涟水县",
+      "lat": 33.99,
+      "lng": 119.27,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "无锡市",
+      "district": "新吴区",
+      "lat": 31.492,
+      "lng": 120.373,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "无锡市",
+      "district": "梁溪区",
+      "lat": 31.5432,
+      "lng": 120.3179,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "无锡市",
+      "district": "惠山区",
+      "lat": 31.6408,
+      "lng": 120.3089,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "无锡市",
+      "district": "滨湖区",
+      "lat": 31.52,
+      "lng": 120.28,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "无锡市",
+      "district": "锡山区",
+      "lat": 31.588,
+      "lng": 120.357,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "无锡市",
+      "district": "江阴市",
+      "lat": 31.92,
+      "lng": 120.285,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "无锡市",
+      "district": "宜兴市",
+      "lat": 31.34,
+      "lng": 119.82,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "镇江市",
+      "district": "句容市",
+      "lat": 31.946,
+      "lng": 119.167,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "镇江市",
+      "district": "京口区",
+      "lat": 32.198,
+      "lng": 119.454,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "镇江市",
+      "district": "润州区",
+      "lat": 32.195,
+      "lng": 119.411,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "常州市",
+      "district": "武进区",
+      "lat": 31.7,
+      "lng": 119.942,
+      "radius_km": 32
+    },
+    {
+      "province": "江苏省",
+      "city": "苏州市",
+      "district": "市区",
+      "lat": 31.299,
+      "lng": 120.585,
+      "radius_km": 40
+    },
+    {
+      "province": "江苏省",
+      "city": "南京市",
+      "district": "市区",
+      "lat": 32.06,
+      "lng": 118.796,
+      "radius_km": 40
+    },
+    {
+      "province": "上海市",
+      "city": "上海市",
+      "district": "市区",
+      "lat": 31.2304,
+      "lng": 121.4737,
+      "radius_km": 40
+    },
+    {
+      "province": "浙江省",
+      "city": "杭州市",
+      "district": "市区",
+      "lat": 30.2741,
+      "lng": 120.1551,
+      "radius_km": 40
+    },
+    {
+      "province": "浙江省",
+      "city": "湖州市",
+      "district": "市区",
+      "lat": 30.894,
+      "lng": 120.086,
+      "radius_km": 40
+    },
+    {
+      "province": "浙江省",
+      "city": "嘉兴市",
+      "district": "市区",
+      "lat": 30.746,
+      "lng": 120.755,
+      "radius_km": 40
+    },
+    {
+      "province": "江苏省",
+      "city": "南京市",
+      "district": "玄武区",
+      "lat": 32.058,
+      "lng": 118.797,
+      "radius_km": 35
+    },
+    {
+      "province": "江苏省",
+      "city": "苏州市",
+      "district": "姑苏区",
+      "lat": 31.311,
+      "lng": 120.617,
+      "radius_km": 35
+    },
+    {
+      "province": "江苏省",
+      "city": "常州市",
+      "district": "天宁区",
+      "lat": 31.783,
+      "lng": 119.975,
+      "radius_km": 35
+    },
+    {
+      "province": "江苏省",
+      "city": "南通市",
+      "district": "崇川区",
+      "lat": 31.982,
+      "lng": 120.894,
+      "radius_km": 35
+    },
+    {
+      "province": "江苏省",
+      "city": "扬州市",
+      "district": "广陵区",
+      "lat": 32.395,
+      "lng": 119.432,
+      "radius_km": 35
+    },
+    {
+      "province": "江苏省",
+      "city": "泰州市",
+      "district": "海陵区",
+      "lat": 32.456,
+      "lng": 119.923,
+      "radius_km": 35
+    },
+    {
+      "province": "江苏省",
+      "city": "盐城市",
+      "district": "亭湖区",
+      "lat": 33.391,
+      "lng": 120.163,
+      "radius_km": 40
+    },
+    {
+      "province": "江苏省",
+      "city": "徐州市",
+      "district": "云龙区",
+      "lat": 34.253,
+      "lng": 117.211,
+      "radius_km": 40
+    },
+    {
+      "province": "江苏省",
+      "city": "淮安市",
+      "district": "清江浦区",
+      "lat": 33.552,
+      "lng": 119.026,
+      "radius_km": 40
+    },
+    {
+      "province": "江苏省",
+      "city": "连云港市",
+      "district": "海州区",
+      "lat": 34.573,
+      "lng": 119.164,
+      "radius_km": 40
+    },
+    {
+      "province": "江苏省",
+      "city": "宿迁市",
+      "district": "宿城区",
+      "lat": 33.963,
+      "lng": 118.242,
+      "radius_km": 40
+    },
+    {
+      "province": "浙江省",
+      "city": "杭州市",
+      "district": "西湖区",
+      "lat": 30.259,
+      "lng": 120.13,
+      "radius_km": 35
+    },
+    {
+      "province": "浙江省",
+      "city": "宁波市",
+      "district": "海曙区",
+      "lat": 29.86,
+      "lng": 121.551,
+      "radius_km": 35
+    },
+    {
+      "province": "浙江省",
+      "city": "温州市",
+      "district": "鹿城区",
+      "lat": 28.002,
+      "lng": 120.699,
+      "radius_km": 35
+    },
+    {
+      "province": "浙江省",
+      "city": "嘉兴市",
+      "district": "南湖区",
+      "lat": 30.747,
+      "lng": 120.755,
+      "radius_km": 35
+    },
+    {
+      "province": "浙江省",
+      "city": "湖州市",
+      "district": "吴兴区",
+      "lat": 30.894,
+      "lng": 120.086,
+      "radius_km": 35
+    },
+    {
+      "province": "浙江省",
+      "city": "金华市",
+      "district": "婺城区",
+      "lat": 29.087,
+      "lng": 119.647,
+      "radius_km": 35
+    },
+    {
+      "province": "浙江省",
+      "city": "台州市",
+      "district": "椒江区",
+      "lat": 28.676,
+      "lng": 121.442,
+      "radius_km": 35
+    },
+    {
+      "province": "浙江省",
+      "city": "舟山市",
+      "district": "定海区",
+      "lat": 30.019,
+      "lng": 122.106,
+      "radius_km": 35
+    },
+    {
+      "province": "浙江省",
+      "city": "衢州市",
+      "district": "柯城区",
+      "lat": 28.97,
+      "lng": 118.872,
+      "radius_km": 35
+    },
+    {
+      "province": "浙江省",
+      "city": "丽水市",
+      "district": "莲都区",
+      "lat": 28.452,
+      "lng": 119.923,
+      "radius_km": 40
+    },
+    {
+      "province": "上海市",
+      "city": "上海市",
+      "district": "黄浦区",
+      "lat": 31.231,
+      "lng": 121.485,
+      "radius_km": 30
+    },
+    {
+      "province": "上海市",
+      "city": "上海市",
+      "district": "浦东新区",
+      "lat": 31.221,
+      "lng": 121.54,
+      "radius_km": 35
+    },
+    {
+      "province": "安徽省",
+      "city": "合肥市",
+      "district": "庐阳区",
+      "lat": 31.879,
+      "lng": 117.265,
+      "radius_km": 40
+    },
+    {
+      "province": "安徽省",
+      "city": "芜湖市",
+      "district": "镜湖区",
+      "lat": 31.34,
+      "lng": 118.376,
+      "radius_km": 35
+    },
+    {
+      "province": "安徽省",
+      "city": "马鞍山市",
+      "district": "花山区",
+      "lat": 31.7,
+      "lng": 118.506,
+      "radius_km": 35
+    },
+    {
+      "province": "安徽省",
+      "city": "宣城市",
+      "district": "宣州区",
+      "lat": 30.946,
+      "lng": 118.757,
+      "radius_km": 40
+    },
+    {
+      "province": "山东省",
+      "city": "济南市",
+      "district": "历下区",
+      "lat": 36.666,
+      "lng": 117.076,
+      "radius_km": 40
+    },
+    {
+      "province": "山东省",
+      "city": "青岛市",
+      "district": "市南区",
+      "lat": 36.067,
+      "lng": 120.382,
+      "radius_km": 40
+    },
+    {
+      "province": "北京市",
+      "city": "北京市",
+      "district": "东城区",
+      "lat": 39.928,
+      "lng": 116.416,
+      "radius_km": 40
+    },
+    {
+      "province": "天津市",
+      "city": "天津市",
+      "district": "和平区",
+      "lat": 39.118,
+      "lng": 117.214,
+      "radius_km": 40
+    },
+    {
+      "province": "广东省",
+      "city": "广州市",
+      "district": "越秀区",
+      "lat": 23.129,
+      "lng": 113.264,
+      "radius_km": 40
+    },
+    {
+      "province": "广东省",
+      "city": "深圳市",
+      "district": "福田区",
+      "lat": 22.541,
+      "lng": 114.055,
+      "radius_km": 40
+    },
+    {
+      "province": "福建省",
+      "city": "福州市",
+      "district": "鼓楼区",
+      "lat": 26.082,
+      "lng": 119.296,
+      "radius_km": 40
+    },
+    {
+      "province": "福建省",
+      "city": "厦门市",
+      "district": "思明区",
+      "lat": 24.445,
+      "lng": 118.082,
+      "radius_km": 40
+    },
+    {
+      "province": "湖北省",
+      "city": "武汉市",
+      "district": "江岸区",
+      "lat": 30.601,
+      "lng": 114.303,
+      "radius_km": 40
+    },
+    {
+      "province": "湖南省",
+      "city": "长沙市",
+      "district": "芙蓉区",
+      "lat": 28.194,
+      "lng": 113.002,
+      "radius_km": 40
+    },
+    {
+      "province": "四川省",
+      "city": "成都市",
+      "district": "锦江区",
+      "lat": 30.657,
+      "lng": 104.083,
+      "radius_km": 40
+    },
+    {
+      "province": "陕西省",
+      "city": "西安市",
+      "district": "碑林区",
+      "lat": 34.259,
+      "lng": 108.947,
+      "radius_km": 40
+    },
+    {
+      "province": "重庆市",
+      "city": "重庆市",
+      "district": "渝中区",
+      "lat": 29.558,
+      "lng": 106.567,
+      "radius_km": 40
+    }
+  ]
+}

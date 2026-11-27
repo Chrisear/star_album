@@ -1,0 +1,188 @@
+.album-heading.growth-heading {
+  background: radial-gradient(ellipse at 90% 0%, #433830, transparent 62%), #191e29;
+  border-color: #3c3435;
+}
+
+.growth-heading p { color: #f2c798; }
+
+.growth-ages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.growth-ages button {
+  padding: 7px 13px;
+  border: 1px solid #344151;
+  border-radius: 999px;
+  background: transparent;
+  color: #bdc7d5;
+  font: inherit;
+  cursor: pointer;
+}
+
+.growth-ages button[aria-pressed="true"] {
+  background: #ebc49f;
+  border-color: #ebc49f;
+  color: #29201e;
+}
+
+.growth-stories { max-width: 960px; margin: 24px auto 0; }
+.growth-stories-intro { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+.growth-stories-intro small { color: #e8bd91; }
+.growth-stories-intro h2 { margin: 6px 0; font-size: clamp(22px, 4vw, 32px); }
+.growth-stories-intro p { margin: 0; line-height: 1.6; color: #b5c1cf; }
+.growth-stories-intro > span { white-space: nowrap; color: #b5c1cf; padding-bottom: 2px; }
+.growth-ages { margin: 20px 0; }
+.growth-insert { flex-shrink: 0; }
+
+.growth-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 22px;
+  border-left: 1px solid #554841;
+}
+
+.growth-month-divider { padding: 6px 0 14px; }
+.growth-month-divider h3 { margin: 0; font-size: 18px; color: #f0d7bd; }
+
+.growth-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding-bottom: 18px;
+}
+
+.growth-event::before {
+  position: absolute;
+  content: '';
+  top: 15px;
+  left: -27px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #efc397;
+}
+
+.growth-event-date { display: grid; gap: 4px; padding-top: 8px; }
+.growth-event-date strong { color: #f0d7bd; }
+.growth-event-date time { color: #a5afbd; font-variant-numeric: tabular-nums; }
+
+.growth-event-body { position: relative; min-width: 0; width: min(100%, 560px); }
+
+.growth-event-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.growth-event-open:focus-visible { outline: 2px solid #ebc49f; outline-offset: 4px; }
+
+.growth-story-preview { width: min(640px, calc(100vw - 28px)); }
+.growth-story-gallery { margin-top: 16px; }
+.growth-story-gallery summary { cursor: pointer; color: #c0cad7; }
+.growth-story-gallery[open] summary { margin-bottom: 10px; }
+.growth-story-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.growth-story-photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 7px; }
+.growth-missing { padding: 14px; background: #192635; color: #a5afbd; border-radius: 7px; }
+
+.growth-editor {
+  width: min(760px, calc(100vw - 28px));
+  /* Phones: the editor grows tall once the photo picker opens. Without a bounded
+     height the action buttons end up below the viewport and cannot be tapped. */
+  max-height: min(88dvh, 900px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.growth-editor form {
+  display: grid;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Keep the last row clear of the iOS home indicator. */
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.growth-editor .growth-editor-actions {
+  position: sticky;
+  bottom: 0;
+  background: inherit;
+  padding-top: 8px;
+}
+.growth-editor label { display: grid; gap: 6px; color: #c0cad7; }
+.growth-editor input, .growth-editor textarea, .growth-editor select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #40556a;
+  border-radius: 6px;
+  background: #172435;
+  color: #eef5ff;
+  font: inherit;
+  /* iOS paints native selects with a light background; without an explicit
+     colour the text stays dark and becomes unreadable. */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.growth-editor select {
+  background-image: linear-gradient(45deg, transparent 50%, #9fc4e4 50%),
+                    linear-gradient(135deg, #9fc4e4 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% - 2px), calc(100% - 12px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+.growth-editor select option {
+  background: #172435;
+  color: #eef5ff;
+}
+.growth-editor textarea { resize: vertical; }
+.growth-editor-selection {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.growth-editor-selection li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  background: #172435;
+  border-radius: 6px;
+}
+.growth-photo-name { grid-column: 2; overflow-wrap: anywhere; }
+.growth-photo-actions { grid-column: 3; display: flex; flex-wrap: wrap; justify-content: end; gap: 5px; }
+.growth-editor-selection .growth-photo-actions button { padding: 6px 8px; font-size: 12px; }
+.growth-editor-selection .growth-photo-actions button[aria-pressed="true"] { border-color: #ebc49f; color: #f0d7bd; }
+.growth-editor-selection img { width: 40px; height: 36px; object-fit: cover; border-radius: 4px; }
+.growth-editor .growth-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.growth-editor .growth-picker-grid button { display: grid; gap: 5px; min-width: 0; padding: 6px; }
+.growth-picker-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; }
+.growth-picker-grid span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.growth-picker-grid small { color: #a5d6bd; }
+.growth-editor .growth-editor-actions { justify-content: flex-end; flex-wrap: wrap; margin-bottom: 0; }
+
+@media (max-width: 620px) {
+  .growth-stories-intro { align-items: start; }
+  .growth-timeline { padding-left: 16px; }
+  .growth-event { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .growth-event::before { top: 7px; left: -21px; }
+  .growth-event-date { grid-template-columns: auto 1fr; align-items: baseline; gap: 10px; padding-top: 0; }
+}

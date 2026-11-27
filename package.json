@@ -1,0 +1,14 @@
+{
+  "name": "core-engine-monorepo",
+  "private": true,
+  "version": "1.3.0",
+  "workspaces": [
+    "apps/web",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @core-engine/web run dev",
+    "build:web": "npm --workspace @core-engine/web run build",
+    "typecheck": "npm --workspace @core-engine/contracts run typecheck && npm --workspace @core-engine/web run typecheck"
+  }
+}
