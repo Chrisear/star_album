@@ -20,10 +20,10 @@ jobs:
       PUBLISH: ${{ startsWith(github.ref, 'refs/tags/nas-v') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
       IMAGE_PREFIX: docker.io/chrisear/star-album
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
@@ -37,7 +37,14 @@ jobs:
       - name: Build and check the two services
         working-directory: ${{ runner.temp }}/star-bum-nas
         run: |
-          set -o pipefail
+          set -Ee -o pipefail
+          report_failure() {
+            echo "::error::Container check failed at $1"
+            for container in api web; do
+              docker logs --tail 8 "$container" 2>&1 | while IFS= read -r line; do printf '::warning::%s\n' "$line"; done
+            done
+          }
+          trap 'report_failure "$BASH_COMMAND"' ERR
           build_log="$RUNNER_TEMP/container-build.log"
           check_build() {
             if ! docker build --progress=plain "$@" 2>&1 | tee "$build_log"; then
@@ -50,8 +57,10 @@ jobs:
           docker network create album-check
           docker run -d --name api --network album-check album-api:check
           docker run -d --name web --network album-check -p 127.0.0.1:8080:80 album-web:check
-          curl --retry 20 --retry-all-errors --retry-delay 2 --fail --silent http://127.0.0.1:8080/api/v1/health | python3 -c 'import json,sys; assert json.load(sys.stdin)["ok"]'
-          curl -fsS http://127.0.0.1:8080/ | cmp - web/public/index.html
+          curl --retry 20 --retry-all-errors --retry-delay 2 -fsS -o "$RUNNER_TEMP/health.json" http://127.0.0.1:8080/api/v1/health
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["ok"]' "$RUNNER_TEMP/health.json"
+          curl -fsS -o "$RUNNER_TEMP/home.html" http://127.0.0.1:8080/
+          cmp "$RUNNER_TEMP/home.html" web/public/index.html
       - uses: docker/setup-qemu-action@v3
         if: env.PUBLISH == 'true'
       - uses: docker/setup-buildx-action@v3
