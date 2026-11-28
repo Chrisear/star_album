@@ -37,8 +37,16 @@ jobs:
       - name: Build and check the two services
         working-directory: ${{ runner.temp }}/star-bum-nas
         run: |
-          docker build --build-arg PYTHON_IMAGE=python:3.12.14-slim --build-arg PIP_INDEX_URL=https://pypi.org/simple -t album-api:check -f backend/Containerfile backend
-          docker build --build-arg NGINX_IMAGE=nginx:alpine -t album-web:check -f web/Containerfile web
+          set -o pipefail
+          build_log="$RUNNER_TEMP/container-build.log"
+          check_build() {
+            if ! docker build --progress=plain "$@" 2>&1 | tee "$build_log"; then
+              tail -n 18 "$build_log" | while IFS= read -r line; do printf '::error::%s\n' "$line"; done
+              return 1
+            fi
+          }
+          check_build --build-arg PYTHON_IMAGE=python:3.12.14-slim --build-arg PIP_INDEX_URL=https://pypi.org/simple -t album-api:check -f backend/Containerfile backend
+          check_build --build-arg NGINX_IMAGE=nginx:alpine -t album-web:check -f web/Containerfile web
           docker network create album-check
           docker run -d --name api --network album-check album-api:check
           docker run -d --name web --network album-check -p 127.0.0.1:8080:80 album-web:check
