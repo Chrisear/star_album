@@ -39,6 +39,14 @@ Windows 双击 [project.bat](<../project.bat>) 可本地预览，依次选择已
 
 [图库导出器](<../scripts/export-library.py>) 在既有单写锁内以只读 SQLite backup 导出主库及存在的地点侧库，严格拒绝其他 source、路径逃逸和不兼容侧库；检查副本完整性并转为 DELETE journal，不导出 WAL/SHM。可选侧库含精确 GPS，**仍必须显式 `-IncludePrivateData`**。固定公开成长样例有署名 JSON 时验证并原样保留，普通私人库不额外抓取署名文件。数据包不含原图、模型、真实配置或成长记录。
 
+## 通过 NAS 的镜像更新功能升级
+
+镜像配置默认使用 Docker Hub 的 `chrisear/star-album-api:stable` 和 `chrisear/star-album-web:stable`。发布者先在 GitHub 仓库的 Actions secrets 中保存具有写权限的 Docker Hub 令牌，名称为 `DOCKERHUB_TOKEN`。向 `main` 推送时工作流构建并验证程序；发布 `nas-v*` 标签或在 `main` 手动运行 **NAS images** 时，工作流还会发布 amd64、arm64 镜像。每次发布同时保留 `sha-<完整提交号>` 标签。
+
+请先确认 NAS 能拉取同一版本的两个镜像。使用其他镜像仓库时，可在原项目的环境设置中填写 `STAR_ALBUM_IMAGE_PREFIX`，例如 `registry.example.org/family/star-album`。
+
+首次切换时，在原项目中选择这份 Compose 配置，并保留原项目名、工作目录、端口、图库配置和挂载。发布者将新版本的两个镜像推送到同一个更新标签后，可在支持镜像更新的 NAS 面板中检查更新并更新整个项目。回退时将 `STAR_ALBUM_TAG` 设为仓库中保留的旧版本标签，再更新两个服务。
+
 ## 推荐：升级已有 Honey NAS
 
 **不要整目录覆盖生产目录，不要更换 Compose 项目名/目录名而误启第二套。**

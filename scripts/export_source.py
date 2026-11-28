@@ -14,11 +14,13 @@ SCREENSHOTS = (
     "docs/images/slideshow.png",
 )
 SOURCE_PATTERNS = (
+    ".github/workflows/nas-images.yml",
     ".gitignore",
     ".dockerignore",
     ".gitattributes",
     "apps/api/tests/**/*.py",
     "deploy/nas/compose.yaml",
+    "deploy/nas/compose.registry.yaml",
     "deploy/nas/.env.example",
     "deploy/nas/backend/Containerfile",
     "deploy/nas/backend/healthcheck.py",

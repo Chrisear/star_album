@@ -33,6 +33,7 @@ def entries():
         (NAS / 'web/start-web.sh', 'web/start-web.sh'),
         (ROOT / 'apps/web/nginx.conf', 'web/nginx.conf'),
         (NAS / 'compose.yaml', 'compose.yaml'),
+        (NAS / 'compose.registry.yaml', 'compose.registry.yaml'),
         (NAS / '.env.example', '.env.example'),
         (NAS / 'config/library.example.json', 'config/library.example.json'),
         (ROOT / 'docs/NAS_DEPLOYMENT.md', '部署说明.md'),
