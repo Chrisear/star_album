@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlbumBrowser } from '../features/album/AlbumBrowser';
 import { V012Workspace } from '../features/v012/V012Workspace';
 import '../features/album/album.css';
@@ -9,6 +9,11 @@ export default function App() {
   const [mode, setMode] = useState<DisplayMode>(() =>
     new URLSearchParams(window.location.search).get('mode') === 'album' ? 'album' : 'ring');
   const [ringMounted, setRingMounted] = useState(mode === 'ring');
+
+  useEffect(() => {
+    document.body.classList.toggle('album-mode', mode === 'album');
+    return () => document.body.classList.remove('album-mode');
+  }, [mode]);
 
   function switchMode(next: DisplayMode) {
     const url = new URL(window.location.href);

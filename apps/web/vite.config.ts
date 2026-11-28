@@ -32,6 +32,8 @@ export default defineConfig(({ command, isPreview }) => {
   const useLocalFixtures = command === 'serve' && !isPreview && process.env.STAR_ALBUM_DEV_FIXTURES === '1';
   return {
     plugins: [react()],
+    css: { transformer: 'lightningcss', lightningcss: { targets: { safari: 14 << 16 } } },
+    build: { target: 'safari14', cssTarget: 'safari14' },
     define: {
       __LOCAL_LIVE_SAMPLES__: JSON.stringify(useLocalFixtures ? localLiveSamples() : []),
       __LOCAL_DEMO_PHOTOS__: useLocalFixtures && existsSync(localDemoCatalog)

@@ -1,4 +1,4 @@
-body:has(.album-browser) { overflow-y: auto; }
+body.album-mode { overflow-y: auto; }
 
 .display-switch {
   position: relative;
@@ -167,7 +167,7 @@ body:has(.album-browser) { overflow-y: auto; }
 .album-empty { padding: 24px; background: #111c29; border-radius: 12px; }
 .album-preview {
   max-width: min(1000px, calc(100vw - 30px));
-  max-height: calc(100dvh - 30px);
+  max-height: calc(100vh - 30px);max-height: calc(100dvh - 30px);
   border: 1px solid #355369;
   border-radius: 12px;
   background: #111c29;
@@ -178,7 +178,7 @@ body:has(.album-browser) { overflow-y: auto; }
 .album-preview div { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 .album-preview button { margin-top: 0; }
 .album-preview button:disabled { opacity: .65; cursor: default; }
-.album-preview img { display: block; max-width: 100%; max-height: 72dvh; margin-inline: auto; object-fit: contain; }
+.album-preview img { display: block; max-width: 100%; max-height: 72vh;max-height: 72dvh; margin-inline: auto; object-fit: contain; }
 .album-preview time { display: block; margin-top: 10px; color: #a4b6ca; }
 .album-preview > button { margin-top: 14px; }
 

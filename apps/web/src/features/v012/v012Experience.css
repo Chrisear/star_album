@@ -36,20 +36,20 @@
 .photo-preview .live-preview~.preview-expand{bottom:48px}
 .experience-display-icon{font-size:15px;line-height:1;color:#8feeff;filter:drop-shadow(0 0 5px rgba(102,227,237,.45))}
 
-.display-switch:has(+ div .v012-react-host.is-showcase-mode){display:none}
+body.ring-showcase:not(.album-mode) .display-switch{display:none}
 .v012-react-host.is-showcase-mode{
   position:fixed;
   inset:0;
   z-index:9999;
   width:100vw;
-  height:100dvh;
+  height:100vh;height:100dvh;
   overflow:hidden;
   background:#070d17;
 }
 .v012-react-host.is-showcase-mode .app-shell{
   width:100vw;
   max-width:none;
-  height:100dvh;
+  height:100vh;height:100dvh;
   min-height:0;
   margin:0;
   padding:0;
@@ -68,13 +68,13 @@
 .v012-react-host.is-showcase-mode .workspace{
   display:block;
   width:100vw;
-  height:100dvh;
+  height:100vh;height:100dvh;
   margin:0;
 }
 .v012-react-host.is-showcase-mode .scene-panel{
   position:relative;
   width:100vw;
-  height:100dvh!important;
+  height:100vh!important;height:100dvh!important;
   min-height:0!important;
   border:0;
   border-radius:0;
@@ -94,7 +94,7 @@
 
 @media(max-width:850px){
   .v012-react-host.is-showcase-mode .workspace{margin:0!important;gap:0!important}
-  .v012-react-host.is-showcase-mode .scene-panel{height:100dvh!important;min-height:0!important;border-radius:0!important}
+  .v012-react-host.is-showcase-mode .scene-panel{height:100vh!important;height:100dvh!important;min-height:0!important;border-radius:0!important}
   .v012-react-host.is-showcase-mode .stage{inset:0!important}
 }
 .archive-source-button { margin: 14px 0 0 8px; }

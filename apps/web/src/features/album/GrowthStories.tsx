@@ -1,3 +1,4 @@
+import { showDialog } from '../../lib/dialog';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { GrowthEvent, GrowthEvents } from '@core-engine/contracts';
 import { api } from '../../lib/api';
@@ -46,7 +47,7 @@ export function GrowthStories() {
   }, [request]);
 
   useEffect(() => {
-    if (open && !dialog.current?.open) dialog.current?.showModal();
+    if (open) showDialog(dialog.current);
   }, [open]);
 
   function refresh() {

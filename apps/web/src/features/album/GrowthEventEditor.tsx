@@ -1,3 +1,4 @@
+import { showDialog } from '../../lib/dialog';
 import { useEffect, useRef, useState } from 'react';
 import type { AlbumGroup, AlbumPhoto, AlbumPhotoPage, GrowthEvent, GrowthPhoto, GrowthPosterTheme } from '@core-engine/contracts';
 import { api } from '../../lib/api';
@@ -107,7 +108,7 @@ export function GrowthEventEditor({ event, onClose, onDone }: {
   const initialMonth = event?.date.slice(0, 7) ?? '';
   const automaticTheme = inferGrowthPosterTheme(title, description);
 
-  useEffect(() => { dialog.current?.showModal(); }, []);
+  useEffect(() => { showDialog(dialog.current); }, []);
 
   async function save(remove = false) {
     setBusy(true);

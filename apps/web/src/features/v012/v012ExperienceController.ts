@@ -53,6 +53,7 @@ export function installV012ExperienceController(host: HTMLElement) {
     ensureMotionRunning();
     win.CoreEngineDemo?.scene?.reset?.();
     host.classList.add('is-showcase-mode');
+    document.body.classList.add('ring-showcase');
     host.dataset.experienceMode = 'showcase';
     host.dataset.showcaseReason = reason;
     resizeScene();
@@ -61,6 +62,7 @@ export function installV012ExperienceController(host: HTMLElement) {
   const exitShowcase = () => {
     if (!host.classList.contains('is-showcase-mode')) return;
     host.classList.remove('is-showcase-mode');
+    document.body.classList.remove('ring-showcase');
     host.dataset.experienceMode = 'interactive';
     delete host.dataset.showcaseReason;
     resizeScene();
@@ -164,5 +166,6 @@ export function installV012ExperienceController(host: HTMLElement) {
     divider.remove();
     showcaseButton.remove();
     host.classList.remove('is-showcase-mode');
+    document.body.classList.remove('ring-showcase');
   };
 }

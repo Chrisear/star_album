@@ -1,2 +1,22 @@
 html, body, #root { margin: 0; width: 100%; min-height: 100%; }
-#root, .v012-react-host { min-height: 100dvh; }
+#root, .v012-react-host { min-height: 100vh; min-height: 100dvh; }
+dialog:not([open]) { display: none; }
+dialog.polyfilled-dialog[open] {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  max-height: 90vh;
+  margin: 0 auto;
+  overflow: auto;
+  transform: translateY(-50%);
+}
+.polyfilled-dialog + .backdrop, ._dialog_overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.polyfilled-dialog + .backdrop { background: rgba(2, 8, 18, .8); }

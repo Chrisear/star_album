@@ -1,7 +1,7 @@
 {
   "name": "@core-engine/web",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.3.1",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -12,6 +12,7 @@
   "dependencies": {
     "@core-engine/contracts": "file:../../packages/contracts",
     "@vitejs/plugin-react": "latest",
+    "dialog-polyfill": "0.5.6",
     "heic-to": "1.6.7",
     "html-to-image": "1.11.13",
     "leaflet": "^1.9.4",

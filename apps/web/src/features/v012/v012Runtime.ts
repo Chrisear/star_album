@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { showDialog } from '../../lib/dialog';
 import { api } from '../../lib/api';
 import { DEMO_PHOTO_RECOMMENDATIONS } from './demoPhotos';
 import { StarRing } from './starRing';
@@ -742,7 +743,7 @@ const EngineScene = window.EngineScene;
     $('detailContent').scrollTop=0;
   }
 
-  function openList(){renderList();$('nodeSearch').value='';$('listDialog').showModal();}
+  function openList(){renderList();$('nodeSearch').value='';showDialog($('listDialog'));}
   function renderList(query=''){
     const search=query.toLowerCase();
     const list=entities.filter(entity=>String(contentTypes.get(entity.type)?.searchText?.(entity)||entity.title).toLowerCase().includes(search));
@@ -753,7 +754,7 @@ const EngineScene = window.EngineScene;
   }
   function showPhoto(id){
     const index=photos.findIndex(photo=>photo.id===id);if(index<0)return;
-    fullPhotoIndex=index;updateFullPhoto();$('photoDialog').showModal();
+    fullPhotoIndex=index;updateFullPhoto();showDialog($('photoDialog'));
   }
   function updateFullPhoto(){const photo=photos[fullPhotoIndex];if(!photo)return;$('fullPhoto').src=photo.previewSrc||photo.src;$('fullPhoto').alt=photo.title;$('fullPhotoTitle').textContent=photo.title;$('fullPhotoPosition').textContent=`${fullPhotoIndex+1} / ${photos.length}`;$('fullPhotoViewport').classList.remove('zoomed');}
   function shiftPhoto(delta){if(!photos.length)return;fullPhotoIndex=(fullPhotoIndex+delta+photos.length)%photos.length;updateFullPhoto();}
@@ -772,7 +773,7 @@ const EngineScene = window.EngineScene;
   $('resetButton').addEventListener('click',()=>{scene.reset();toast('已恢复初始视角');});
   $('shuffleButton').addEventListener('click',()=>{scene.shuffle();toast(selectedId?'已更换其他照片，选中照片与紫线保持固定':'已随机换入一批照片');});
   $('listButton').addEventListener('click',openList);$('nodeSearch').addEventListener('input',event=>renderList(event.target.value));
-  $('helpButton').addEventListener('click',()=>$('helpDialog').showModal());
+  $('helpButton').addEventListener('click',()=>showDialog($('helpDialog')));
   $('previousPhoto').addEventListener('click',()=>shiftPhoto(-1));$('nextPhoto').addEventListener('click',()=>shiftPhoto(1));
   $('zoomPhotoButton').addEventListener('click',()=>$('fullPhotoViewport').classList.toggle('zoomed'));$('fullPhoto').addEventListener('click',()=>$('fullPhotoViewport').classList.toggle('zoomed'));
   $('photoDialog').addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();shiftPhoto(-1);}if(event.key==='ArrowRight'){event.preventDefault();shiftPhoto(1);}});

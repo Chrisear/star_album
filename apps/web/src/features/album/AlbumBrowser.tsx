@@ -1,3 +1,4 @@
+import { showDialog } from '../../lib/dialog';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { AlbumGroup, AlbumGroups, AlbumPhoto, AlbumPhotoPage, AlbumView } from '@core-engine/contracts';
 import { api } from '../../lib/api';
@@ -86,7 +87,7 @@ export function AlbumBrowser() {
   const activeView = views.find(item => item.id === view) ?? views[0];
 
   useEffect(() => {
-    if (open && !dialog.current?.open) dialog.current?.showModal();
+    if (open) showDialog(dialog.current);
   }, [open]);
 
   function switchTab(next: Tab) {

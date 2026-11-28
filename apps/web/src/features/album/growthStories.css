@@ -97,7 +97,7 @@
   width: min(760px, calc(100vw - 28px));
   /* Phones: the editor grows tall once the photo picker opens. Without a bounded
      height the action buttons end up below the viewport and cannot be tapped. */
-  max-height: min(88dvh, 900px);
+  max-height: min(88vh, 900px);max-height: min(88dvh, 900px);
   overflow: hidden;
   display: flex;
   flex-direction: column;
