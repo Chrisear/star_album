@@ -3,6 +3,6 @@ FROM ${NGINX_IMAGE}
 COPY public/ /usr/share/nginx/html/
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY start-web.sh /start-web.sh
-RUN chmod +x /start-web.sh
+RUN chmod +x /start-web.sh && chmod -R a+rX /usr/share/nginx/html
 # Wait for the API before nginx starts; see start-web.sh for why.
 CMD ["/bin/sh", "/start-web.sh"]
