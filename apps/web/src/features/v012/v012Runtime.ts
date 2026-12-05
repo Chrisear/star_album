@@ -29,6 +29,8 @@ import { prepareLiveCard, syncLiveCard } from './liveCard';
       this.signalSpeed=3;this.signalTime=0;this.attachmentLinks=new Map();this.attachmentSerial=0;this.attachmentEvents=[];
       this.outerEnvelope=null;this.bodyEnvelope=null;this.envelopeKey=null;
       this.selectedId = null; this.paused = false;
+      this.touch = matchMedia('(pointer: coarse)').matches;
+      this.needsDraw = true;
       this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.motionTime = 0; this.orbitTime = 0; this.offset = 0;
       this.tilt = -.94; this.roll = .42; this.zoom = 1;
@@ -43,7 +45,7 @@ import { prepareLiveCard, syncLiveCard } from './liveCard';
 
     makeGeometry() {
       const point=(u,v,rho=1)=>this.torusPoint(u,v,rho);
-      this.starRing = new StarRing(point);
+      this.starRing = new StarRing(point, this.touch);
       this.fitPoints=[];
       for(let u=0;u<48;u++)for(let v=0;v<24;v++)this.fitPoints.push(point(u/48*TAU,v/24*TAU,1.12));
       for(let i=0;i<108;i++){
@@ -149,7 +151,7 @@ import { prepareLiveCard, syncLiveCard } from './liveCard';
         if(document.hidden)this.nodeLayer.querySelectorAll('.live-motion').forEach(video=>syncLiveCard(video,false));
       });
       const media=matchMedia('(prefers-reduced-motion: reduce)');
-      media.addEventListener('change',ev=>{this.reduced=ev.matches; this.onChange?.();});
+      media.addEventListener('change',ev=>{this.reduced=ev.matches; this.needsDraw=true; this.onChange?.();});
       this.stage.addEventListener('pointerdown',ev=>{
         if(ev.button!==0&&ev.pointerType==='mouse') return;
         this.pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
@@ -166,12 +168,12 @@ import { prepareLiveCard, syncLiveCard } from './liveCard';
         this.pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
         if(this.pointers.size>=2 && this.pinch) {
           const pp=[...this.pointers.values()];
-          this.zoom=clamp(this.pinch.zoom*Math.hypot(pp[0].x-pp[1].x,pp[0].y-pp[1].y)/this.pinch.distance,.72,1.22); return;
+          this.zoom=clamp(this.pinch.zoom*Math.hypot(pp[0].x-pp[1].x,pp[0].y-pp[1].y)/this.pinch.distance,.72,1.22); this.needsDraw=true; return;
         }
         if(!this.press || this.press.multi) return;
         const dx=ev.clientX-this.press.x,dy=ev.clientY-this.press.y;
         if(Math.hypot(dx,dy)>8) this.press.moved=true;
-        if(this.press.moved){this.offset=this.press.offset+dx*.005;this.tilt=clamp(this.press.tilt+dy*.003,-1.20,-.55);this.roll=clamp(this.press.roll+dx*.0006,-.4,.55);}
+        if(this.press.moved){this.offset=this.press.offset+dx*.005;this.tilt=clamp(this.press.tilt+dy*.003,-1.20,-.55);this.roll=clamp(this.press.roll+dx*.0006,-.4,.55);this.needsDraw=true;}
       });
       const release=ev=>{
         const p=this.press;
@@ -180,24 +182,25 @@ import { prepareLiveCard, syncLiveCard } from './liveCard';
         if(!this.pointers.size){this.press=null;this.pinch=null;this.stage.classList.remove('dragging');}
       };
       this.stage.addEventListener('pointerup',release); this.stage.addEventListener('pointercancel',release);
-      this.stage.addEventListener('wheel',ev=>{ev.preventDefault();this.zoom=clamp(this.zoom-ev.deltaY*.00045,.72,1.22);},{passive:false});
+      this.stage.addEventListener('wheel',ev=>{ev.preventDefault();this.zoom=clamp(this.zoom-ev.deltaY*.00045,.72,1.22);this.needsDraw=true;},{passive:false});
       this.stage.addEventListener('keydown',ev=>{
         if(ev.target!==this.stage) return;
         if(ev.key==='ArrowLeft')this.offset-=.16;
         else if(ev.key==='ArrowRight')this.offset+=.16;
         else if(ev.key==='ArrowUp')this.tilt=clamp(this.tilt+.06,-1.20,-.55);
         else if(ev.key==='ArrowDown')this.tilt=clamp(this.tilt-.06,-1.20,-.55);
-        else return;ev.preventDefault();
+        else return;this.needsDraw=true;ev.preventDefault();
       });
     }
 
     resize() {
+      this.needsDraw=true;
       const rect=this.stage.getBoundingClientRect();this.w=rect.width;this.h=rect.height;
       if(!this.w||!this.h){
         this.nodeLayer.querySelectorAll('.live-motion').forEach(video=>syncLiveCard(video,false));
         return;
       }
-      this.dpr=Math.min(devicePixelRatio||1,1.65);this.canvas.width=Math.max(1,Math.round(this.w*this.dpr));this.canvas.height=Math.max(1,Math.round(this.h*this.dpr));
+      this.dpr=Math.min(devicePixelRatio||1,this.touch?1.2:1.65);this.canvas.width=Math.max(1,Math.round(this.w*this.dpr));this.canvas.height=Math.max(1,Math.round(this.h*this.dpr));
       this.compact=this.w<480;this.fitView(true);this.updateEnvelopes();
       this.photoBaseWidth=matchMedia('(max-width:480px)').matches?78:88;
       for(const photo of this.activePhotos.values()){
@@ -207,6 +210,7 @@ import { prepareLiveCard, syncLiveCard } from './liveCard';
     }
 
     setEntities(entities,relations,preservePhotos=false) {
+      this.needsDraw=true;
       const previousPool=this.entities.filter(e=>this.isTransient(e)).map(e=>e.id).join('|');
       this.entities=entities;this.relations=relations;
       const ids=new Set(entities.map(e=>e.id));
@@ -368,6 +372,7 @@ import { prepareLiveCard, syncLiveCard } from './liveCard';
       if(photo&&!this.attachmentLinks.has(photo.id))this.createAttachment(photo,false);
     }
     setSelected(id){
+      this.needsDraw=true;
       const previous=this.selectedId,entity=this.entities.find(e=>e.id===id);
       this.selectedId=entity?entity.id:null;
       if(previous&&previous!==this.selectedId&&!this.attachmentLinks.get(previous)?.followsPhoto)this.removeAttachment(previous);
@@ -391,9 +396,9 @@ import { prepareLiveCard, syncLiveCard } from './liveCard';
       const related=new Set();if(this.selectedId)for(const edge of this.relations){if(edge.a===this.selectedId)related.add(edge.b);if(edge.b===this.selectedId)related.add(edge.a);}
       for(const [id,node] of this.nodes){node.classList.toggle('selected',id===this.selectedId);node.classList.toggle('is-related',related.has(id));node.setAttribute('aria-pressed',String(id===this.selectedId));}
     }
-    setPaused(value){this.paused=value;this.onChange?.();}
-    reset(){this.tilt=-.94;this.roll=.42;this.zoom=1;this.offset=0;}
-    shuffle(){this.clearPhotos(true);this.photoBag=[];this.seedPhotos();}
+    setPaused(value){this.paused=value;this.needsDraw=true;this.onChange?.();}
+    reset(){this.tilt=-.94;this.roll=.42;this.zoom=1;this.offset=0;this.needsDraw=true;}
+    shuffle(){this.clearPhotos(true);this.photoBag=[];this.seedPhotos();this.needsDraw=true;}
 
     transform(p,phase=0){
       const cp=Math.cos(phase),sp=Math.sin(phase),ct=Math.cos(this.tilt),st=Math.sin(this.tilt),cr=Math.cos(this.roll),sr=Math.sin(this.roll);
@@ -408,9 +413,11 @@ import { prepareLiveCard, syncLiveCard } from './liveCard';
       if(document.hidden||!this.w||!this.h){this.lastFrame=now;return;}
       if(now-this.lastFrame<30) return;
       const dt=Math.min((now-(this.lastFrame||now))/1000,.08);this.lastFrame=now;
-      if(dt>0)this.fps=this.fps*.97+(1/dt)*.03;
       const motion=!this.paused&&!this.reduced;
+      if(!motion&&!this.needsDraw)return;
+      if(dt>0)this.fps=this.fps*.97+(1/dt)*.03;
       if(motion){this.motionTime+=dt;this.signalTime+=dt*this.signalSpeed;this.advanceDataLinks();if(!this.press){this.orbitTime+=dt;this.advancePhotos(dt);}}
+      this.needsDraw=false;
       this.frames++;this.draw();
     }
 

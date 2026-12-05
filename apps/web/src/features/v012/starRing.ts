@@ -5,7 +5,6 @@ type Project = (point: Point) => Projected;
 
 const TAU = Math.PI * 2;
 const PALETTE = ['#8bb6ff', '#c3d8f9', '#e7edf5', '#fff0d3', '#f4c68d'];
-const DEPTH_SCALE = 2;
 const MAJOR_STEPS = 96;
 const TUBE_STEPS = 32;
 
@@ -30,8 +29,10 @@ export class StarRing {
   private depthHeight = 0;
   private depth = new Float32Array(0);
   private viewKey = '';
+  private readonly depthScale: number;
 
-  constructor(point: TorusPoint) {
+  constructor(point: TorusPoint, private readonly touch: boolean) {
+    this.depthScale = touch ? 4 : 2;
     for (let u = 0; u <= MAJOR_STEPS; u++) {
       for (let v = 0; v <= TUBE_STEPS; v++) {
         this.surface.push(point(u / MAJOR_STEPS * TAU, v / TUBE_STEPS * TAU));
@@ -68,18 +69,19 @@ export class StarRing {
     }
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    const stride = compact ? 2 : 1;
+    const stride = this.touch ? 3 : compact ? 2 : 1;
+    const haloThreshold = this.touch ? 1.45 : 1.2;
     for (let i = 0; i < this.stars.length; i += stride) {
       const star = this.stars[i];
       const p = project(star.point);
-      const x = Math.floor(p.x / DEPTH_SCALE);
-      const y = Math.floor(p.y / DEPTH_SCALE);
+      const x = Math.floor(p.x / this.depthScale);
+      const y = Math.floor(p.y / this.depthScale);
       if (x < 0 || y < 0 || x >= this.depthWidth || y >= this.depthHeight) continue;
       const front = this.depth[y * this.depthWidth + x];
       if (!Number.isFinite(front)) continue;
       const visibility = Math.exp(-Math.max(0, front - p.z) / .85);
       const size = star.size * p.k;
-      if (star.size > 1.2) {
+      if (star.size > haloThreshold) {
         const haloSize = size * 6;
         ctx.globalAlpha = star.light * visibility * .70;
         ctx.drawImage(this.halos[star.color], p.x - haloSize / 2, p.y - haloSize / 2, haloSize, haloSize);
@@ -94,12 +96,12 @@ export class StarRing {
   private rebuildDepth(project: Project, width: number, height: number) {
     // The torus is rotationally symmetric. Only camera and viewport changes
     // invalidate the depth buffer while the stars continue to orbit.
-    const w = this.depthWidth = Math.ceil(width / DEPTH_SCALE);
-    const h = this.depthHeight = Math.ceil(height / DEPTH_SCALE);
+    const w = this.depthWidth = Math.ceil(width / this.depthScale);
+    const h = this.depthHeight = Math.ceil(height / this.depthScale);
     this.depth = new Float32Array(w * h).fill(-Infinity);
     const vertices = this.surface.map(point => {
       const p = project(point);
-      return { x: p.x / DEPTH_SCALE, y: p.y / DEPTH_SCALE, z: p.z };
+      return { x: p.x / this.depthScale, y: p.y / this.depthScale, z: p.z };
     });
     const triangle = (a: typeof vertices[number], b: typeof a, c: typeof a) => {
       const denominator = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y);
